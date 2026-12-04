@@ -6,6 +6,20 @@
 <meta name="color-scheme" content="light">
 <title>New Year’s Eve at Symposio</title>
 <meta name="description" content="New Year’s Eve at Symposio, Apollonos 22, Plaka: a six-course dinner on 31 December from 21:00 with DJ sets, €150 per person. Book by 28&nbsp;December.">
+<meta name="theme-color" content="#f4efe3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Symposio Restaurant">
+<meta property="og:title" content="New Year’s Eve at Symposio">
+<meta property="og:description" content="Six-course dinner on 31 December from 21:00 with DJ sets, €150 per person. Apollonos 22, Plaka, Athens. Book by 28&nbsp;December.">
+<meta property="og:image" content="https://sterling.company/reports/symposio-nye-41191b/img/st-table.webp">
+<meta property="og:image:alt" content="A festive table set for New Year’s Eve dinner at Symposio">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New Year’s Eve at Symposio">
+<meta name="twitter:description" content="Six-course dinner on 31 December from 21:00 with DJ sets, €150 per person. Apollonos 22, Plaka, Athens.">
+<meta name="twitter:image" content="https://sterling.company/reports/symposio-nye-41191b/img/st-table.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"New Year’s Eve at Symposio","description":"A six-course New Year’s Eve dinner at Symposio in Plaka, Athens, on 31 December from 21:00 with DJ sets. €150 per person. Book by 28 December.","startDate":"2026-12-31T21:00:00+02:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","inLanguage":["en","el"],"image":["https://sterling.company/reports/symposio-nye-41191b/img/st-table.webp"],"location":{"@type":"Restaurant","name":"Symposio Restaurant","telephone":"+302114184898","address":{"@type":"PostalAddress","streetAddress":"Apollonos 22","addressLocality":"Athens","addressNeighborhood":"Plaka","postalCode":"105 56","addressCountry":"GR"}},"offers":{"@type":"Offer","url":"https://symposio-restaurant.linkandbook.com/book/","price":"150","priceCurrency":"EUR","availability":"https://schema.org/InStock","validThrough":"2026-12-28"},"organizer":{"@type":"Organization","name":"Symposio Restaurant"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&family=Noto+Serif+Display:wght@500;600;700&family=Commissioner:wght@400;500&display=swap" rel="stylesheet"><!-- unslop-ignore: brand fonts of symposio-restaurant.com -->
@@ -370,6 +384,7 @@ if (LANGS.indexOf(L) < 0) {
 var T = {
  el:{
   title:'Παραμονή Πρωτοχρονιάς στο Symposio',
+  desc:'Παραμονή Πρωτοχρονιάς στο Symposio, Απόλλωνος 22, Πλάκα: δείπνο έξι πιάτων στις 31 Δεκεμβρίου από τις 21:00 με DJ sets, €150 ανά άτομο. Κρατήσεις έως 28 Δεκεμβρίου.',
   nav_book:'Κράτηση', h1:'Παραμονή Πρωτοχρονιάς στο Symposio',
   lede:'Ένα ξεχωριστό γαστρονομικό ταξίδι έξι πιάτων, 31 Δεκεμβρίου στην Πλάκα.',
   with_dj:'με DJ sets', per_person:'ανά άτομο', btn_book:'Κράτηση τραπεζιού', btn_call:'Κλήση',
@@ -394,6 +409,7 @@ document.documentElement.lang = L;
 if (T[L]) {
   var t = T[L];
   document.title = t.title;
+  [['meta[name=description]',t.desc],['meta[property="og:title"]',t.title],['meta[property="og:description"]',t.desc],['meta[name="twitter:title"]',t.title],['meta[name="twitter:description"]',t.desc]].forEach(function(p){ var m = document.querySelector(p[0]); if (m) m.setAttribute('content', p[1]); });
   document.querySelectorAll('[data-i]').forEach(function(el){ var k = el.getAttribute('data-i'); if (t[k]) el.textContent = t[k]; });
 }
 /* переключатель языка сохраняет остальные параметры (?g=, utm_*, gclid) */
