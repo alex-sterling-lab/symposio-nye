@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>New Year’s Eve at Symposio</title>
+<meta name="description" content="New Year’s Eve at Symposio, Apollonos 22, Plaka: a six-course dinner on 31 December from 21:00 with DJ sets, €150 per person. Book by 28&nbsp;December.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&family=Noto+Serif+Display:wght@500;600;700&family=Commissioner:wght@400;500&display=swap" rel="stylesheet"><!-- unslop-ignore: brand fonts of symposio-restaurant.com -->
+<style>
+/* Hallmark · shape: menu-card hero, then the full menu, atmosphere, the booking card · genre: editorial · theme: custom (brand Symposio, by request: tokens of landing_2026-10-28) · job: book · idea: "the restaurant's own NYE poster, reset in daylight as the menu card on the table" · vibe: "warm daylight dinner, quiet gold, festive"
+ * paper: oklch(0.96 0.015 90) · accent: oklch(0.6 0.06 95) · display: Cormorant Garamond · body: Jost · hero: centred card between two photographs · nav: language left, logo centred, call and reserve right · footer: light band with address, phone, site and photo credits · imagery: photographs (fir, lights and a festive table from Pexels as atmosphere, one own dish) · signature: the menu card with the six courses and the price · unslop-ignore: brand serif and cream of symposio-restaurant.com
+ * axes: cream/serif/gold · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V4 · weakest: E, no own NYE photographs; stock is captioned and used only as atmosphere */
+/* Hallmark · answered: 41 the accent draws 1px rules only · F15 two column gaps by level, 24px inside blocks and 72px between layout columns · 69 21:00 stays in hero and booking card because each is a place a visitor decides */
+:root{
+  --color-paper:#f5f1e8; --color-paper-2:#ece6d8; --color-card:#fffdf8; /* unslop-ignore: brand cream */
+  --color-ink:#272F3C; --color-ink-2:#4a5262; --color-muted:#5d6472;
+  --color-accent:#BCAF87; --color-accent-deep:#8f8150; --color-accent-text:#6f6334;
+  --color-glow-sel:#efe6c8; --color-line:#ddd5c0; --color-focus:#272F3C; --color-on-ink:#fffcf5;
+  --color-shadow:rgba(39,47,60,.28);
+  --font-display:'Cormorant Garamond','Noto Serif Display',Georgia,serif; --font-body:'Jost','Commissioner',system-ui,sans-serif; /* unslop-ignore: brand; Greek glyphs come from the second face */
+  --container:1320px; --gutter:40px; --radius:2px; --section:112px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scrollbar-color:var(--color-accent) var(--color-paper);scroll-padding-top:16px}
+::selection{background:var(--color-glow-sel);color:var(--color-ink)}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.sec{padding-top:var(--section)}
+.sec h2{font-size:clamp(36px,3.6vw,54px);line-height:1.05;letter-spacing:-.005em}
+.sec .sub{font-size:18px;color:var(--color-ink-2);margin-top:12px;max-width:44ch}
+
+html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Commissioner',system-ui,sans-serif} /* Greek page: one face per role, Latin included */
+
+/* nav */
+.nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;min-height:72px}
+.nav .logo{display:inline-flex;min-height:44px;align-items:center;justify-self:center}
+.nav .logo img{width:120px;height:auto}
+.lang{display:flex;gap:4px;font-size:15px}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;color:var(--color-muted)}
+.lang a[aria-current]{color:var(--color-ink);text-decoration:underline;text-decoration-color:var(--color-accent-deep);text-underline-offset:6px}
+.lang a:hover{color:var(--color-ink)}
+.nav .right{justify-self:end;display:flex;gap:16px;align-items:center}
+.tel{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px;color:var(--color-ink-2)}
+.tel:hover{color:var(--color-ink);text-decoration:underline}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:var(--radius);font:500 16px/1 var(--font-body);text-decoration:none;border:1px solid var(--color-ink);cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out,transform .1s ease-out}
+.btn-primary{background:var(--color-ink);color:var(--color-on-ink)}
+.btn-primary:hover{background:var(--color-ink-2)}
+.btn-ghost{background:transparent;color:var(--color-ink)}
+.btn-ghost:hover{background:var(--color-paper-2)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px;flex:none}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+
+/* photo captions */
+.cap{position:absolute;left:14px;bottom:10px;font-size:12px;line-height:1.5;background:var(--color-card);color:var(--color-ink);padding:2px 8px;border-radius:var(--radius)}
+
+/* 1. hero: the menu card */
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr);align-items:stretch;min-height:calc(100svh - 72px);max-height:900px;padding-bottom:28px}
+.side{position:relative;margin:0;min-height:0}
+.side img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+.side.l{margin-right:-48px;margin-top:28px;margin-bottom:56px}
+.side.r{margin-left:-48px;margin-top:72px}
+.side.l img{object-position:40% 50%}
+.side.r .cap{left:auto;right:14px;font-size:13px}
+.card{position:relative;z-index:2;align-self:center;background:var(--color-card);border-radius:var(--radius);box-shadow:0 24px 60px -30px var(--color-shadow);padding:36px 44px 32px;text-align:center}
+.card::after{content:"";position:absolute;inset:8px;border:1px solid var(--color-accent);pointer-events:none;opacity:.6}
+.card h1{font-size:clamp(44px,4.2vw,62px);line-height:1;letter-spacing:-.005em}
+.card .lede{font-size:18px;color:var(--color-ink-2);margin:12px auto 0;max-width:30ch}
+.facts{display:flex;justify-content:center;gap:28px;margin:20px 0 16px}
+.facts div{display:flex;flex-direction:column}
+.facts b{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.1}
+.facts span{font-size:14px;color:var(--color-muted)}
+.card .acts{justify-content:center;position:relative;z-index:1}
+.card .by{margin-top:12px;font-size:15px;color:var(--color-accent-text)}
+.courses{list-style:none;margin:24px 0 0;padding:16px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:8px 24px;text-align:left;border-top:1px solid var(--color-line);counter-reset:c}
+.courses li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.35;counter-increment:c}
+.courses li::before{content:counter(c);font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1;color:var(--color-accent-deep)}
+.or{color:var(--color-muted)}
+
+/* 3. the full menu */
+.menu{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px;align-items:start}
+.menu-aside{position:sticky;top:24px}
+.own{position:relative;margin:32px 0 0;max-width:360px}
+.own img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 50%;border-radius:var(--radius)}
+.own .cap{left:auto;right:12px;font-size:13px}
+.full{list-style:none;margin:0;padding:0}
+.full > li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:28px 0;border-top:1px solid var(--color-line)}
+.full > li:last-child{border-bottom:1px solid var(--color-line)}
+.full .n{font-family:var(--font-display);font-weight:700;font-size:46px;line-height:1;color:var(--color-accent-deep)}
+.full h3{font-size:clamp(26px,2.2vw,32px);line-height:1.15}
+.full p{margin-top:8px;color:var(--color-ink-2);max-width:52ch}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 24px;align-items:start}
+.opts .or{font-family:var(--font-display);font-weight:600;font-size:22px;line-height:1.5;padding-top:2px}
+.pick{font-size:15px;color:var(--color-accent-text);margin-bottom:8px}
+
+/* 4. atmosphere */
+.atmo-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
+.atmo-head .sub{margin-top:0}
+.atmo{margin-top:40px;height:clamp(320px,34vw,460px)}
+.atmo figure{position:relative;margin:0;height:100%}
+.atmo img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius)}
+
+/* 5. booking */
+.book{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0;background:var(--color-card);border-radius:var(--radius);box-shadow:0 24px 60px -34px var(--color-shadow);position:relative}
+.book::after{content:"";position:absolute;inset:8px;border:1px solid var(--color-accent);pointer-events:none;opacity:.6}
+.date{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 32px;border-right:1px solid var(--color-line);text-align:center}
+.date b{font-family:var(--font-display);font-weight:700;font-size:clamp(120px,12vw,176px);line-height:.85}
+.date span{font-size:18px;color:var(--color-muted);margin-top:12px}
+.book-main{padding:48px 56px 44px}
+.book dl{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:24px 72px;margin:28px 0 32px}
+.book dt{font-size:15px;color:var(--color-muted)}
+.book dd{margin:4px 0 0;font-family:var(--font-display);font-weight:600;font-size:30px;line-height:1.1}
+.book dd small{display:block;font-family:var(--font-body);font-weight:400;font-size:15px;color:var(--color-ink-2);margin-top:4px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:28px;padding-top:24px;border-top:1px solid var(--color-line);font-size:16px;color:var(--color-ink-2)}
+.addr a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--color-ink);text-underline-offset:4px}
+.addr svg{width:18px;height:18px}
+
+/* 6. footer */
+.foot{margin-top:var(--section);background:var(--color-paper-2);padding:48px 0 40px;font-size:15px;color:var(--color-ink-2)}
+.foot .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:24px 72px;align-items:start}
+.foot img{width:112px}
+.foot a{color:var(--color-ink);text-underline-offset:4px}
+.foot div a{display:inline-flex;align-items:center;min-height:44px}
+.foot p + p{margin-top:0}
+.foot .credits{grid-column:1 / -1;padding-top:20px;border-top:1px solid var(--color-line);font-size:14px;color:var(--color-muted)}
+
+/* mobile quick bar */
+.bar{display:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:rise .7s cubic-bezier(.2,.7,.2,1) .15s both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+
+@media (max-width:1100px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,520px) minmax(0,1fr)}
+  .card{padding:32px 32px 28px}
+  .menu{gap:48px}
+  .book-main{padding:40px 40px 36px}
+}
+@media (max-width:860px){
+  :root{--gutter:16px;--section:72px}
+  body{padding-bottom:76px}
+  .nav{grid-template-columns:auto minmax(0,1fr) auto;min-height:64px}
+  .nav .logo{grid-column:1;grid-row:1;justify-self:start}
+  .nav .logo img{width:96px}
+  .lang{grid-column:2;grid-row:1;justify-self:end}
+  .tel{display:none}
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0;max-height:none;gap:8px;padding-bottom:0}
+  .side{height:210px}
+  .side.l,.side.r{margin:0}
+  .side.l{margin-left:calc(var(--gutter) * -1);margin-right:calc(var(--gutter) * -1)}
+  .side.r{display:none}
+  .side img{border-radius:0}
+  .side .cap{bottom:auto;top:8px}
+  .side.l{grid-column:1 / -1;grid-row:1}
+  .card{grid-column:1 / -1;grid-row:2;margin-top:-36px;padding:24px 20px 24px}
+  .card h1{font-size:clamp(36px,10vw,46px)}
+  .card .lede{font-size:17px}
+  .facts{gap:20px;margin:16px 0 16px}
+  .facts b{font-size:26px}
+  .card .acts .btn{flex:1 1 auto;padding:0 16px}
+  .courses{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
+  .sec h2{font-size:clamp(32px,9vw,40px)}
+  .sec .sub{font-size:17px}
+
+  .menu{grid-template-columns:minmax(0,1fr);gap:24px}
+  .menu-aside{position:static}
+  .menu .own{display:none}
+  .full > li{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:20px 0}
+  .full .n{font-size:30px}
+  .full h3{font-size:24px}
+  .full p{font-size:16px;margin-top:4px}
+  .opts{grid-template-columns:minmax(0,1fr);gap:8px}
+  .opts .or{font-size:18px;padding:0}
+
+  .atmo{height:200px;margin-top:24px}
+
+  .book{grid-template-columns:minmax(0,1fr)}
+  .date{flex-direction:row;gap:16px;justify-content:flex-start;padding:28px 24px 0;border-right:0;text-align:left}
+  .date b{font-size:88px}
+  .date span{margin:0}
+  .book-main{padding:16px 24px 28px}
+  .book dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:20px 0 24px}
+  .book dl div:last-child{grid-column:1 / -1}
+  .book dd{font-size:26px}
+  .book .acts .btn{flex:1 1 auto}
+
+  .foot{padding:40px 0 32px}
+  .foot .wrap{grid-template-columns:minmax(0,1fr);gap:16px}
+
+  .bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:var(--color-card);border-top:1px solid var(--color-line);box-shadow:0 -12px 28px -20px var(--color-shadow);transform:translateY(110%);transition:transform .25s ease-out}
+  .bar.on{transform:none}
+  .bar .btn{flex:1 1 auto;min-height:52px;padding:0 12px}
+}
+@media (max-width:430px){
+  html[lang=el] .card h1{font-size:27px;font-weight:500;line-height:1.08}
+  html[lang=el] .sec h2{font-size:28px;font-weight:500}
+  html[lang=el] .full h3{font-weight:500}
+}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5Z6MX96" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header class="wrap nav">
+  <nav class="lang" id="lang" aria-label="Language"><a href="?lang=en" lang="en" aria-current="true">EN</a><a href="?lang=el" lang="el">ΕΛ</a></nav>
+  <a class="logo" href="#top" aria-label="Symposio Restaurant, top"><img src="img/logo-ink.png" alt="Symposio Restaurant" width="630" height="270"></a>
+  <div class="right">
+    <a class="tel" data-act="nye_call" href="tel:+302114184898">+30 21 1418 4898</a>
+    <a class="btn btn-primary" data-act="nye_book" href="https://symposio-restaurant.linkandbook.com/book/" target="_blank" rel="noopener" data-i="nav_book">Reserve</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. hero -->
+  <div class="wrap stage">
+    <figure class="side l">
+      <img src="img/st-branch.webp" alt="Fir branches with warm lights" width="900" height="1350" fetchpriority="high">
+      <figcaption class="cap" data-i="cap_stock">Festive atmosphere · Photo: Pexels</figcaption>
+    </figure>
+    <article class="card">
+      <h1 data-i="h1">New Year’s Eve at Symposio</h1>
+      <p class="lede" data-i="lede">A unique six-course culinary journey, 31&nbsp;December in Plaka.</p>
+      <div class="facts">
+        <div><b>21:00</b><span data-i="with_dj">with DJ sets</span></div>
+        <div><b>€150</b><span data-i="per_person">per person</span></div>
+      </div>
+      <div class="acts">
+        <a class="btn btn-primary" data-act="nye_book" href="https://symposio-restaurant.linkandbook.com/book/" target="_blank" rel="noopener" data-i="btn_book">Book your table</a>
+        <a class="btn btn-ghost" data-act="nye_call" href="tel:+302114184898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span data-i="btn_call">Call</span></a>
+      </div>
+      <p class="by" data-i="book_by">Book by 28&nbsp;December</p>
+      <ol class="courses" aria-label="The six courses">
+        <li><span data-i="c1">Velvety Pumpkin Soup</span></li>
+        <li><span><span data-i="c2a">Beef Tartare</span> <span class="or" data-i="or">or</span> <span data-i="c2b">Sautéed Scallops</span></span></li>
+        <li><span data-i="c3">Festive Salad</span></li>
+        <li><span data-i="c4">Truffle Ravioli</span></li>
+        <li><span><span data-i="c5a">Beef Wellington</span> <span class="or" data-i="or">or</span> <span data-i="c5b">Sautéed Shi Drum</span></span></li>
+        <li><span data-i="c6">Sweet Epilogue</span></li>
+      </ol>
+    </article>
+    <figure class="side r">
+      <img src="img/ravioli.webp" alt="Ravioli in cream sauce from the Symposio kitchen" width="1100" height="1375">
+      <figcaption class="cap" data-i="own">From our regular menu</figcaption>
+    </figure>
+  </div>
+
+  <!-- 3. the menu -->
+  <section class="wrap sec" id="menu" aria-labelledby="menu-h">
+    <div class="menu">
+      <div class="menu-aside">
+        <h2 id="menu-h" data-i="menu_h">The New Year’s Eve menu</h2>
+        <p class="sub" data-i="menu_p">Six courses, €150 per person. In the second and fifth course you choose one of two dishes.</p>
+        <figure class="own">
+          <img src="img/st-lights.webp" alt="Warm string lights on fir branches" width="1800" height="1200" loading="lazy">
+          <figcaption class="cap" data-i="cap_stock">Festive atmosphere · Photo: Pexels</figcaption>
+        </figure>
+      </div>
+      <ol class="full">
+        <li><span class="n" aria-hidden="true">1</span><div><h3 data-i="c1">Velvety Pumpkin Soup</h3><p data-i="d1">With crunchy hazelnut and goat cheese foam</p></div></li>
+        <li><span class="n" aria-hidden="true">2</span><div><p class="pick" data-i="pick">Your choice</p><div class="opts">
+          <div><h3 data-i="c2a">Beef Tartare</h3><p data-i="d2a">With truffle, hazelnut and egg yolk</p></div>
+          <span class="or" data-i="or">or</span>
+          <div><h3 data-i="c2b">Sautéed Scallops</h3><p data-i="d2b">With coconut cream, beetroot and aromatic basil oil</p></div>
+        </div></div></li>
+        <li><span class="n" aria-hidden="true">3</span><div><h3 data-i="c3">Festive Salad</h3><p data-i="d3">Tender baby greens, stracciatella, sweet pumpkin and pomegranate dressing</p></div></li>
+        <li><span class="n" aria-hidden="true">4</span><div><h3 data-i="c4">Truffle Ravioli</h3><p data-i="d4">With velvety cream and aromatic thyme</p></div></li>
+        <li><span class="n" aria-hidden="true">5</span><div><p class="pick" data-i="pick">Your choice</p><div class="opts">
+          <div><h3 data-i="c5a">Beef Wellington</h3><p data-i="d5a">Beef tenderloin in puff pastry crust, with velvety truffle-infused mashed potatoes and red wine gravy</p></div>
+          <span class="or" data-i="or">or</span>
+          <div><h3 data-i="c5b">Sautéed Shi Drum</h3><p data-i="d5b">With asparagus and an aromatic lemongrass and ginger sauce</p></div>
+        </div></div></li>
+        <li><span class="n" aria-hidden="true">6</span><div><h3 data-i="c6">Sweet Epilogue</h3><p data-i="d6">Chocolate mousse with salted caramel, tsoureki crumble and chestnut</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. atmosphere -->
+  <section class="wrap sec" id="night" aria-labelledby="atmo-h">
+    <div class="atmo-head">
+      <h2 id="atmo-h" data-i="atmo_h">Ring in the new year</h2>
+      <p class="sub" data-i="atmo_p">Six courses and DJ sets on 31 December.</p>
+    </div>
+    <div class="atmo">
+      <figure><img src="img/st-table.webp" alt="A festive table with fir garland, candles and pomegranates" width="1350" height="558" loading="lazy"><figcaption class="cap" data-i="cap_stock">Festive atmosphere · Photo: Pexels</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 5. booking -->
+  <section class="wrap sec" id="book" aria-labelledby="book-h">
+    <div class="book">
+      <div class="date"><b>31</b><span data-i="december">December 2026</span></div>
+      <div class="book-main">
+        <h2 id="book-h" data-i="book_h">Reserve your table for 31 December</h2>
+        <dl>
+          <div><dt data-i="dt_start">Starts</dt><dd>21:00<small data-i="with_dj">with DJ sets</small></dd></div>
+          <div><dt data-i="dt_price">Price</dt><dd>€150<small data-i="per_person">per person</small></dd></div>
+          <div><dt data-i="dt_by">Book by</dt><dd data-i="dd_by">28 December</dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn btn-primary" data-act="nye_book" href="https://symposio-restaurant.linkandbook.com/book/" target="_blank" rel="noopener" data-i="btn_book">Book your table</a>
+          <a class="btn btn-ghost" data-act="nye_call" href="tel:+302114184898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>+30 21 1418 4898</a>
+        </div>
+        <div class="addr">
+          <span data-i="addr">Apollonos 22, Plaka, Athens</span>
+          <a data-act="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Symposio%20Restaurant%2C%20Apollonos%2022%2C%20Athens%20105%2056&amp;travelmode=walking" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span data-i="btn_dir">Get directions</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo-ink.png" alt="Symposio Restaurant" width="630" height="270" loading="lazy">
+    <div>
+      <p data-i="addr">Apollonos 22, Plaka, Athens</p>
+      <p><a data-act="nye_call" href="tel:+302114184898">+30 21 1418 4898</a></p>
+    </div>
+    <div>
+      <p><a href="https://symposio-restaurant.com/" target="_blank" rel="noopener">symposio-restaurant.com</a></p>
+    </div>
+    <p class="credits"><span data-i="photos">Photographs from Pexels, used for atmosphere:</span> <a href="https://www.pexels.com/photo/close-up-of-branches-and-lights-on-christmas-tree-14934358/" target="_blank" rel="noopener" data-i="cr1">fir branches with lights by Goran Grudić</a>, <a href="https://www.pexels.com/photo/top-view-of-table-set-up-for-christmas-dinner-5779183/" target="_blank" rel="noopener" data-i="cr2">festive table</a>, <a href="https://www.pexels.com/photo/selective-focus-photography-of-string-lights-241819/" target="_blank" rel="noopener" data-i="cr3">string lights</a>. <span data-i="photos_own">The ravioli photo is from the Symposio kitchen.</span></p>
+  </div>
+</footer>
+
+<nav class="bar" id="bar" aria-label="Quick actions">
+  <a class="btn btn-primary" data-act="nye_book" href="https://symposio-restaurant.linkandbook.com/book/" target="_blank" rel="noopener" data-i="btn_book">Book your table</a>
+  <a class="btn btn-ghost" data-act="nye_call" href="tel:+302114184898"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span data-i="btn_call">Call</span></a>
+</nav>
+
+<script>
+/* ===== Замер: как на landing_2026-10-28 (GTM-M5Z6MX96, теги GA4/Ads в контейнере; Метрика 113848003; пиксель t.gif) ===== */
+var ADS_ID = 'AW-18231033923';
+var GTM_ID = 'GTM-M5Z6MX96';
+var ADS_LABELS = {directions:'AW-18231033923/-fzZCMC_7awdEMOAnvVD', call:'AW-18231033923/o0caCMO_7awdEMOAnvVD', reserve:'AW-18231033923/N9YKCMa_7awdEMOAnvVD', order:'AW-18231033923/Ju9KCMm_7awdEMOAnvVD'};
+var GA4_ID = 'G-77FQ6J5TMY';
+var YM_ID = 113848003;
+var BEACON = 't.gif';
+var LIVE = location.protocol !== 'file:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // локальные проверки и скриншоты не шлют хиты
+
+/* ===== Язык и группа объявления (как на текущей LP; ?g= читается, заголовок NYE не меняется) ===== */
+var qs = new URLSearchParams(location.search.replace(/(\?[^?]*)\?/, '$1&'));
+var term = (qs.get('utm_term') || '').toLowerCase();
+var camp = (qs.get('utm_campaign') || '').toLowerCase();
+var G = (qs.get('g') || '').toLowerCase();
+var L = (qs.get('lang') || '').toLowerCase();
+var LANGS = ['en','el'];
+if (LANGS.indexOf(L) < 0) {
+  L = (G === 'nye-gr' || camp.indexOf('_gr_') > -1 || /[Ͱ-Ͽ]/.test(term)) ? 'el' : 'en';
+}
+
+/* EN = текст страницы. GR: меню слово в слово с греческой афиши клиента (менюшка/photo_2026-11-19_12-19-38.jpg),
+   кнопки/адрес с текущей LP, остальные строки переведены нами (список в числа.md) */
+var T = {
+ el:{
+  title:'Παραμονή Πρωτοχρονιάς στο Symposio',
+  nav_book:'Κράτηση', h1:'Παραμονή Πρωτοχρονιάς στο Symposio',
+  lede:'Ένα ξεχωριστό γαστρονομικό ταξίδι έξι πιάτων, 31 Δεκεμβρίου στην Πλάκα.',
+  with_dj:'με DJ sets', per_person:'ανά άτομο', btn_book:'Κράτηση τραπεζιού', btn_call:'Κλήση',
+  book_by:'Κρατήσεις έως 28 Δεκεμβρίου', or:'ή', own:'Από το κανονικό μενού μας', cap_stock:'Εορταστική ατμόσφαιρα · Photo: Pexels',
+  c1:'Βελούδινη σούπα κολοκύθας', d1:'Με τραγανό φουντούκι και αφρό κατσικίσιου τυριού',
+  c2a:'Ταρτάρ μόσχου', d2a:'Με τρούφα, φουντούκι και κρόκο αυγού',
+  c2b:'Σοτέ χτένια', d2b:'Με κρέμα καρύδας, παντζάρι και αρωματικό λάδι βασιλικού',
+  c3:'Εορταστική Σαλάτα', d3:'Τρυφερά φύλλα σαλάτας, στρατσιατέλα, γλυκιά κολοκύθα και dressing ροδιού.',
+  c4:'Ραβιόλι τρούφας', d4:'Με βελούδινη κρέμα και αρωματικό θυμάρι.',
+  c5a:'Beef Wellington', d5a:'Μοσχαρίσιο φιλέτο σε κρούστα σφολιάτας, με βελούδινο πουρέ πατάτας αρωματισμένο με τρούφα και σάλτσα κόκκινου κρασιού (Red Wine Gravy)',
+  c5b:'Σοτέ μυλοκόπι', d5b:'Με σπαράγγια και αρωματική σάλτσα λεμονόχορτου και τζίντζερ.',
+  c6:'Γλυκό επίλογος', d6:'Μους σοκολάτας με αλμυρή καραμέλα, crumble τσουρεκιού και κάστανο.',
+  menu_h:'Το μενού της Παραμονής Πρωτοχρονιάς', menu_p:'Έξι πιάτα, €150 ανά άτομο. Στο δεύτερο και στο πέμπτο πιάτο διαλέγετε ένα από δύο.',
+  pick:'Επιλέγετε', atmo_h:'Υποδεχτείτε τη νέα χρονιά', atmo_p:'Έξι πιάτα και DJ sets στις 31 Δεκεμβρίου.',
+  december:'Δεκεμβρίου 2026', book_h:'Κλείστε τραπέζι για τις 31 Δεκεμβρίου', dt_start:'Έναρξη', dt_price:'Τιμή', dt_by:'Κρατήσεις έως', dd_by:'28 Δεκεμβρίου',
+  addr:'Απόλλωνος 22, Πλάκα, Αθήνα', btn_dir:'Οδηγίες',
+  photos:'Φωτογραφίες από το Pexels, για ατμόσφαιρα:', cr1:'κλαδιά έλατου με φώτα, Goran Grudić', cr2:'γιορτινό τραπέζι', cr3:'φωτάκια',
+  photos_own:'Η φωτογραφία με τα ραβιόλια είναι από την κουζίνα του Symposio.'
+ }
+};
+document.documentElement.lang = L;
+if (T[L]) {
+  var t = T[L];
+  document.title = t.title;
+  document.querySelectorAll('[data-i]').forEach(function(el){ var k = el.getAttribute('data-i'); if (t[k]) el.textContent = t[k]; });
+}
+/* переключатель языка сохраняет остальные параметры (?g=, utm_*, gclid) */
+document.querySelectorAll('#lang a').forEach(function(a){
+  var k = a.getAttribute('lang'), p = new URLSearchParams(qs); p.set('lang', k);
+  a.href = '?' + p.toString();
+  if (k === L) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+});
+
+/* панель «Book / Call» на телефоне: появляется, когда карточка hero ушла с экрана */
+(function(){
+  var bar = document.getElementById('bar'), card = document.querySelector('.card'), book = document.getElementById('book');
+  if (!('IntersectionObserver' in window)) { bar.classList.add('on'); return; }
+  var seen = {card:true, book:false};
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ seen[e.target === card ? 'card' : 'book'] = e.isIntersecting; });
+    bar.classList.toggle('on', !seen.card && !seen.book);
+  });
+  io.observe(card); io.observe(book);
+})();
+
+/* ===== Замер кликов (функция track как на текущей LP + nye_book / nye_call) ===== */
+var ctx = {g:G||'def', l:L, c:camp, k:term.slice(0,60), cr:qs.get('utm_content')||'', gclid:qs.get('gclid')?'1':'0'};
+var ADS_MAP = {nye_book:'reserve', nye_call:'call'};
+function track(ev){
+  if (!LIVE) return;
+  try {
+    var p = new URLSearchParams(ctx); p.set('e',ev); p.set('r',Math.random().toString(36).slice(2,8));
+    var img = new Image(); img.src = BEACON + '?' + p.toString();
+  } catch(e){}
+  try {
+    window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'lp_'+ev, lp_group:ctx.g, lp_lang:L});
+    if (ev === 'nye_book') window.dataLayer.push({event:'nye_book_click', lp_group:ctx.g, lp_lang:L});   // «NYE book click» из плана PMax
+    var ak = ADS_MAP[ev] || ev;
+    if (ADS_LABELS[ak]) window.dataLayer.push({event:'ads_'+ak});
+    if (window.ym && YM_ID && ev !== 'view') ym(YM_ID,'reachGoal','lp_'+ev,{g:ctx.g, l:L});
+  } catch(e){}
+}
+document.querySelectorAll('[data-act]').forEach(function(a){
+  a.addEventListener('click', function(){ track(a.getAttribute('data-act')); });
+});
+if (LIVE) {
+  window.dataLayer = window.dataLayer || [];
+  dataLayer.push({lp_group:ctx.g, lp_lang:L});
+  (function(w,d,s,l,i){w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',GTM_ID);
+  if (YM_ID) {
+    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+    (window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+    ym(YM_ID,'init',{clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true, params:{g:ctx.g, l:L}});
+  }
+  track('view');
+}
+</script>
+</body>
+</html>
