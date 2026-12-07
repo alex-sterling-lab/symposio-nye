@@ -392,13 +392,12 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
           <div>
             <div class="f"><label class="l" for="bkName" data-bk="name">Name</label><input id="bkName" autocomplete="name" maxlength="100" required></div>
             <div class="f"><label class="l" for="bkEmail" data-bk="email">Email</label><input id="bkEmail" type="email" autocomplete="email" maxlength="120" required></div>
-            <div class="f"><label class="l" for="bkPhone"><span data-bk="phone">Phone</span> <span class="opt" data-bk="opt">(optional)</span></label><input id="bkPhone" type="tel" autocomplete="tel" maxlength="30"></div>
+            <div class="f"><label class="l" for="bkPhone"><span data-bk="phone">Phone</span></label><input id="bkPhone" type="tel" autocomplete="tel" maxlength="30" required placeholder="+30 …"><input type="text" id="bkWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"></div>
             <div class="f"><label class="l" for="bkNotes"><span data-bk="notes">Comment</span> <span class="opt" data-bk="opt">(optional)</span></label><textarea id="bkNotes" maxlength="500"></textarea></div>
             <div id="bkMenu" class="bk-menu" hidden></div>
             <div id="bkErr" class="bk-err" role="alert" hidden></div>
             <p class="bk-sum" id="bkSum" aria-live="polite" hidden></p>
             <button class="btn btn-primary" type="submit" id="bkGo" disabled><span data-bk="go">Confirm reservation</span></button>
-            <p class="bk-fb"><a id="bkAlt" href="https://symposio-restaurant.linkandbook.com/book/" target="_blank" rel="noopener" data-bk="alt">Prefer the restaurant's own booking page</a></p>
           </div>
         </div>
       </form>
@@ -546,12 +545,14 @@ var BK = {
   ok_h:'Το τραπέζι κρατήθηκε',ok:'Το τραπέζι σας κρατήθηκε.',email_p:'Ελέγξτε το email σας για να επιβεβαιώσετε την κράτηση.',pend_h:'Το αίτημα στάλθηκε',pend:'Το αίτημά σας στάλθηκε. Το εστιατόριο θα επιβεβαιώσει το τραπέζι σας.',wait_h:'Είστε στη λίστα αναμονής',wait:'Είστε στη λίστα αναμονής. Θα σας ενημερώσουμε.'}
 };
 
+BK.en.phone='Phone / WhatsApp';BK.en.pend='Request received. We will confirm your table by email or WhatsApp shortly.';BK.en.need='Please enter your name, a valid email and your phone / WhatsApp.';BK.en.fail='We could not send the request. Please try again or call +30 21 1418 4898.';
+BK.el.phone='Τηλέφωνο / WhatsApp';BK.el.pend='Το αίτημά σας ελήφθη. Θα επιβεβαιώσουμε το τραπέζι σύντομα μέσω email ή WhatsApp.';BK.el.need='Συμπληρώστε όνομα, έγκυρο email και τηλέφωνο / WhatsApp.';BK.el.fail='Η αποστολή απέτυχε. Δοκιμάστε ξανά ή καλέστε στο +30 21 1418 4898.';
 BK.en.menuH='Choose dishes for each guest';BK.en.menuP='New Year\u2019s Eve set menu. A \u20ac50 per guest prepayment is taken online after you confirm.';BK.en.mCourse=['Starter','Main course'];BK.en.mOpts=[['Beef Tartare','Saut\u00e9ed Scallops'],['Beef Wellington','Saut\u00e9ed Meagre']];BK.en.mCnt='chosen';BK.en.mMore='Dishes must add up to the number of guests in each course.';BK.en.payNow='Booking held. Redirecting to the secure \u20ac50 per guest prepayment\u2026';
 BK.el.menuH='\u0394\u03b9\u03b1\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03b9\u03ac\u03c4\u03b1 \u03b1\u03bd\u03ac \u03ac\u03c4\u03bf\u03bc\u03bf';BK.el.menuP='\u03a0\u03c1\u03bf\u03ba\u03b1\u03b8\u03bf\u03c1\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf \u03bc\u03b5\u03bd\u03bf\u03cd \u03a0\u03c1\u03c9\u03c4\u03bf\u03c7\u03c1\u03bf\u03bd\u03b9\u03ac\u03c2. \u0398\u03b1 \u03b6\u03b7\u03c4\u03b7\u03b8\u03b5\u03af \u03c0\u03c1\u03bf\u03ba\u03b1\u03c4\u03b1\u03b2\u03bf\u03bb\u03ae \u20ac50 \u03b1\u03bd\u03ac \u03ac\u03c4\u03bf\u03bc\u03bf \u03bc\u03b5\u03c4\u03ac \u03c4\u03b7\u03bd \u03b5\u03c0\u03b9\u03b2\u03b5\u03b2\u03b1\u03af\u03c9\u03c3\u03b7.';BK.el.mCourse=['\u039f\u03c1\u03b5\u03ba\u03c4\u03b9\u03ba\u03cc','\u039a\u03c5\u03c1\u03af\u03c9\u03c2'];BK.el.mOpts=[['\u03a4\u03b1\u03c1\u03c4\u03ac\u03c1 \u039c\u03bf\u03c3\u03c7\u03b1\u03c1\u03b9\u03bf\u03cd','\u03a3\u03bf\u03c4\u03b1\u03c1\u03b9\u03c3\u03bc\u03ad\u03bd\u03b1 \u03a7\u03c4\u03ad\u03bd\u03b9\u03b1'],['\u039c\u03bf\u03c3\u03c7\u03ac\u03c1\u03b9 \u039f\u03c5\u03ad\u03bb\u03b9\u03b3\u03ba\u03c4\u03bf\u03bd','\u03a3\u03bf\u03c4\u03b1\u03c1\u03b9\u03c3\u03bc\u03ad\u03bd\u03bf\u03c2 \u039a\u03c1\u03b1\u03bd\u03b9\u03cc\u03c2']];BK.el.mCnt='\u03b5\u03c0\u03b9\u03bb\u03b5\u03b3\u03bc\u03ad\u03bd\u03b1';BK.el.mMore='\u03a4\u03b1 \u03c0\u03b9\u03ac\u03c4\u03b1 \u03c0\u03c1\u03ad\u03c0\u03b5\u03b9 \u03bd\u03b1 \u03b9\u03c3\u03bf\u03cd\u03bd\u03c4\u03b1\u03b9 \u03bc\u03b5 \u03c4\u03bf\u03bd \u03b1\u03c1\u03b9\u03b8\u03bc\u03cc \u03b1\u03c4\u03cc\u03bc\u03c9\u03bd \u03c3\u03b5 \u03ba\u03ac\u03b8\u03b5 \u03b3\u03cd\u03c1\u03bf.';BK.el.payNow='\u0397 \u03ba\u03c1\u03ac\u03c4\u03b7\u03c3\u03b7 \u03ba\u03c1\u03b1\u03c4\u03ae\u03b8\u03b7\u03ba\u03b5. \u039c\u03b5\u03c4\u03ac\u03b2\u03b1\u03c3\u03b7 \u03c3\u03c4\u03b7\u03bd \u03b1\u03c3\u03c6\u03b1\u03bb\u03ae \u03c0\u03c1\u03bf\u03ba\u03b1\u03c4\u03b1\u03b2\u03bf\u03bb\u03ae \u20ac50 \u03b1\u03bd\u03ac \u03ac\u03c4\u03bf\u03bc\u03bf\u2026';
 (function(){
   var bk = BK[L] || BK.en;
   document.querySelectorAll('[data-bk]').forEach(function(el){ var v = bk[el.getAttribute('data-bk')]; if (v) el.textContent = v; });
-  var API = 'https://sterling.company/api/symposio-book', LBURL = 'https://symposio-restaurant.linkandbook.com/book/', MAXP = 30;
+  var API = 'https://sterling.company/api/symposio-request', LBURL = 'https://symposio-restaurant.linkandbook.com/book/', MAXP = 30;
   var DINNER = '21:00';  /* бронь всегда на начало ужина */
   var $ = function(id){ return document.getElementById(id); };
   $('bkMinus').setAttribute('aria-label', bk.fewer); $('bkPlus').setAttribute('aria-label', bk.more);
@@ -572,7 +573,7 @@ BK.el.menuH='\u0394\u03b9\u03b1\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03b9\u03ac
 
   var MC = ['2','5'], picks = {};
   var menuEl = $('bkMenu');
-  function menuOn(){ return st.date === '2026-12-31'; }
+  function menuOn(){ return false; }
   function resetPicks(){ MC.forEach(function(c){ picks[c] = {0:st.guests, 1:0}; }); }
   function menuOk(){ if (!menuOn()) return true; return MC.every(function(c){ return picks[c][0]+picks[c][1] === st.guests; }); }
   function renderMenu(){
@@ -598,22 +599,7 @@ BK.el.menuH='\u0394\u03b9\u03b1\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03b9\u03ac
     });
   }
   function note(txt){ tEl.textContent = ''; var p = document.createElement('p'); p.className = 'bk-note'; p.textContent = txt; tEl.appendChild(p); }
-  function loadSlots(tries, keep){
-    tries = typeof tries === 'number' ? tries : 0; keep = keep === true; st.time = ''; refresh();
-    if (!st.date) { tEl.textContent = ''; return; }
-    if (st.guests > MAXP) { note(bk.big); return; }
-    var n = keep ? st.seq : ++st.seq; tEl.textContent = '';
-    fetch(API+'?date='+st.date+'&guests='+st.guests+'&area='+encodeURIComponent(aEl.value), {headers:{'Accept':'application/json'}})
-      .then(function(r){ if (!r.ok) throw 0; return r.json(); })
-      .then(function(d){
-        if (n !== st.seq) return;
-        if (d.too_large) { note(bk.big); return; }
-        var has = (d.slots||[]).indexOf(DINNER) > -1;
-        if (!has) { note(bk.none+' +30 21 1418 4898'); return; }
-        tEl.textContent = ''; st.time = DINNER; refresh();
-      })
-      .catch(function(){ if (n !== st.seq) return; if (tries < 2) { setTimeout(function(){ if (n === st.seq) loadSlots(tries+1, true); }, 1200); return; } tEl.textContent = ''; st.time = DINNER; refresh(); });
-  }
+  function loadSlots(){ st.time = st.date ? DINNER : ''; tEl.textContent = ''; refresh(); }
   dEl.addEventListener('change', function(){ st.date = dEl.value; resetPicks(); renderMenu(); loadSlots(); });
   aEl.addEventListener('change', loadSlots);
   function setGuests(n){
@@ -629,19 +615,17 @@ BK.el.menuH='\u0394\u03b9\u03b1\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03b9\u03ac
     e.preventDefault();
     if (st.sending) return;
     var name = $('bkName').value.trim(), mail = $('bkEmail').value.trim();
-    if (!menuOk() || !st.date || !st.time || !name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { showErr(bk.need); return; }
+    if (!st.date || !st.time || !name || $('bkPhone').value.replace(/\D/g,'').length < 6 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { showErr(bk.need); return; }
     st.sending = true; showErr(''); go.disabled = true; go.firstElementChild.textContent = bk.sending;
     track('book_submit');
-    var body = {date:st.date, slot:st.time, guest_count:st.guests, section_pref:aEl.value, client_name:name, booked_by_email:mail, phone:$('bkPhone').value.trim(), notes:$('bkNotes').value.trim()};
-    if (menuOn()) { body.special_choices = {}; MC.forEach(function(c){ body.special_choices[c] = {0:picks[c][0], 1:picks[c][1]}; }); }
+    var body = {date:st.date, guests:st.guests, area:aEl.value, name:name, email:mail, phone:$('bkPhone').value.trim(), notes:$('bkNotes').value.trim(), lang:L, website:$('bkWeb').value};
     fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
       .then(function(r){ return r.json().catch(function(){ return {}; }); })
       .then(function(d){
-        if (d.status === 'success' && d.pay_url) { track('book_pay'); if (LIVE) { window.dataLayer = window.dataLayer || []; window.dataLayer.push({event:'booking_confirmed', lp_group:ctx.g, lp_lang:L, transaction_id:String(d.reservation_id || ''), value:50, currency:'EUR'}); } showErr(bk.payNow, [d.pay_url, bk.payLink]); setTimeout(function(){ location.href = d.pay_url; }, 2500); return; }
-        if (d.status === 'success') { done(d); return; }
-        track('book_error'); showErr(bk.fail, [LBURL, bk.failLink]); loadSlots();
+        if (d.status === 'success') { done({booking_status:'PENDING', reservation_id:'req-'+Date.now()}); return; }
+        track('book_error'); showErr(bk.fail);
       })
-      .catch(function(){ track('book_error'); showErr(bk.fail, [LBURL, bk.failLink]); })
+      .catch(function(){ track('book_error'); showErr(bk.fail); })
       .then(function(){ st.sending = false; go.firstElementChild.textContent = bk.go; refresh(); });
   });
   function done(d){
