@@ -384,8 +384,7 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
             </div>
             <div class="f"><label class="l" for="bkArea" data-bk="area">Area</label>
               <select id="bkArea"><option value="" data-bk="any">Any area</option><option value="s5" data-bk="up">Upstairs</option><option value="s1" data-bk="in">Indoor</option><option value="s2" data-bk="out">Outdoor</option><option value="s3" data-bk="bar">Bar</option></select></div>
-            <div class="f"><span class="l" style="display:block;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--color-accent-text);margin-bottom:8px" data-bk="time">Time</span>
-              <div class="bk-times" id="bkTimes" aria-live="polite"><p class="bk-note" data-bk="pickday">Pick a date first.</p></div></div>
+            <div class="f" id="bkStatusWrap"><div class="bk-times" id="bkTimes" aria-live="polite"></div></div>
           </div>
           <div>
             <div class="f"><label class="l" for="bkName" data-bk="name">Name</label><input id="bkName" autocomplete="name" maxlength="100" required></div>
@@ -549,7 +548,7 @@ var BK = {
   var bk = BK[L] || BK.en;
   document.querySelectorAll('[data-bk]').forEach(function(el){ var v = bk[el.getAttribute('data-bk')]; if (v) el.textContent = v; });
   var API = 'https://sterling.company/api/symposio-book', LBURL = 'https://symposio-restaurant.linkandbook.com/book/', MAXP = 30;
-  var PERIODS = [['brunch','09:00'],['lunch','12:30'],['dinner','17:00']];
+  var DINNER = '21:00';  /* бронь всегда на начало ужина */
   var $ = function(id){ return document.getElementById(id); };
   $('bkMinus').setAttribute('aria-label', bk.fewer); $('bkPlus').setAttribute('aria-label', bk.more);
   var st = {date:'', time:'', guests:2, seq:0, sending:false};
@@ -569,30 +568,17 @@ var BK = {
   function note(txt){ tEl.textContent = ''; var p = document.createElement('p'); p.className = 'bk-note'; p.textContent = txt; tEl.appendChild(p); }
   function loadSlots(){
     st.time = ''; refresh();
-    if (!st.date) { note(bk.pickday); return; }
+    if (!st.date) { tEl.textContent = ''; return; }
     if (st.guests > MAXP) { note(bk.big); return; }
-    var n = ++st.seq; note(bk.loading);
+    var n = ++st.seq; tEl.textContent = '';
     fetch(API+'?date='+st.date+'&guests='+st.guests+'&area='+encodeURIComponent(aEl.value), {headers:{'Accept':'application/json'}})
       .then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(d){
         if (n !== st.seq) return;
-        var all = (d.slots||[]).filter(function(x){ return parseInt(x,10) >= 6; }), slots = all.filter(function(x){ return /:(00|30)$/.test(x); }); if (!slots.length) slots = all;
         if (d.too_large) { note(bk.big); return; }
-        if (!slots.length) { note(bk.none); return; }
-        tEl.textContent = '';
-        var groups = PERIODS.map(function(p){ return {k:p[0], from:p[1], list:[]}; });
-        slots.forEach(function(x){ var gi = 0; groups.forEach(function(g,i){ if (x >= g.from) gi = i; }); groups[gi].list.push(x); });
-        groups.forEach(function(g){
-          if (!g.list.length) return;
-          var h = document.createElement('h4'); h.textContent = bk[g.k]; tEl.appendChild(h);
-          var box = document.createElement('div'); box.className = 'bk-pills'; box.setAttribute('role','group'); box.setAttribute('aria-label', bk[g.k]);
-          g.list.forEach(function(x){
-            var b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.setAttribute('aria-pressed','false');
-            b.addEventListener('click', function(){ tEl.querySelectorAll('button').forEach(function(y){ y.setAttribute('aria-pressed','false'); }); b.setAttribute('aria-pressed','true'); st.time = x; showErr(''); refresh(); });
-            box.appendChild(b);
-          });
-          tEl.appendChild(box);
-        });
+        var has = (d.slots||[]).indexOf(DINNER) > -1;
+        if (!has) { note(bk.none+' +30 21 1418 4898'); return; }
+        tEl.textContent = ''; st.time = DINNER; refresh();
       })
       .catch(function(){ if (n === st.seq) { note(bk.loadfail+' '); var l = document.createElement('a'); l.href = LBURL; l.target = '_blank'; l.rel = 'noopener'; l.textContent = bk.failLink; tEl.firstChild.appendChild(l); } });
   }
