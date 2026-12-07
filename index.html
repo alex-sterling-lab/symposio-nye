@@ -598,11 +598,11 @@ BK.el.menuH='\u0394\u03b9\u03b1\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03b9\u03ac
     });
   }
   function note(txt){ tEl.textContent = ''; var p = document.createElement('p'); p.className = 'bk-note'; p.textContent = txt; tEl.appendChild(p); }
-  function loadSlots(){
-    st.time = ''; refresh();
+  function loadSlots(tries, keep){
+    tries = typeof tries === 'number' ? tries : 0; keep = keep === true; st.time = ''; refresh();
     if (!st.date) { tEl.textContent = ''; return; }
     if (st.guests > MAXP) { note(bk.big); return; }
-    var n = ++st.seq; tEl.textContent = '';
+    var n = keep ? st.seq : ++st.seq; tEl.textContent = '';
     fetch(API+'?date='+st.date+'&guests='+st.guests+'&area='+encodeURIComponent(aEl.value), {headers:{'Accept':'application/json'}})
       .then(function(r){ if (!r.ok) throw 0; return r.json(); })
       .then(function(d){
@@ -612,7 +612,7 @@ BK.el.menuH='\u0394\u03b9\u03b1\u03bb\u03ad\u03be\u03c4\u03b5 \u03c0\u03b9\u03ac
         if (!has) { note(bk.none+' +30 21 1418 4898'); return; }
         tEl.textContent = ''; st.time = DINNER; refresh();
       })
-      .catch(function(){ if (n === st.seq) { note(bk.loadfail+' '); var l = document.createElement('a'); l.href = LBURL; l.target = '_blank'; l.rel = 'noopener'; l.textContent = bk.failLink; tEl.firstChild.appendChild(l); } });
+      .catch(function(){ if (n !== st.seq) return; if (tries < 2) { setTimeout(function(){ if (n === st.seq) loadSlots(tries+1, true); }, 1200); return; } tEl.textContent = ''; st.time = DINNER; refresh(); });
   }
   dEl.addEventListener('change', function(){ st.date = dEl.value; resetPicks(); renderMenu(); loadSlots(); });
   aEl.addEventListener('change', loadSlots);
