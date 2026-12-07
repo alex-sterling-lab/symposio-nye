@@ -25,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&family=Noto+Serif+Display:wght@500;600;700&family=Commissioner:wght@400;500&display=swap" rel="stylesheet"><!-- unslop-ignore: brand fonts of symposio-restaurant.com -->
 <style>
 /* Hallmark · shape: menu-card hero, then the full menu, atmosphere, the booking card · genre: editorial · theme: custom (brand Symposio, by request: tokens of landing_2026-10-28) · job: book · idea: "the restaurant's own NYE poster, reset in daylight as the menu card on the table" · vibe: "warm daylight dinner, quiet gold, festive"
- * paper: oklch(0.96 0.015 90) · accent: oklch(0.6 0.06 95) · display: Cormorant Garamond · body: Jost · hero: centred card between two photographs · nav: language left, logo centred, call and reserve right · footer: light band with address, phone, site and photo credits · imagery: photographs (fir, lights and a festive table from Pexels as atmosphere, one own dish) · signature: the menu card with the six courses and the price · unslop-ignore: brand serif and cream of symposio-restaurant.com
+ * paper: oklch(0.96 0.015 90) · accent: oklch(0.6 0.06 95) · display: Cormorant Garamond · body: Jost · hero: centred card between two photographs · nav: language left, logo centred, call and reserve right · footer: light band with address, phone, site and photo credits · imagery: photographs (fir, lights and a festive table as atmosphere, one own dish) · signature: the menu card with the six courses and the price · unslop-ignore: brand serif and cream of symposio-restaurant.com
  * axes: cream/serif/gold · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H3 E3 S4 R4 V4 · weakest: E, no own NYE photographs; stock is captioned and used only as atmosphere */
 /* Hallmark · answered: 41 the accent draws 1px rules only · F15 two column gaps by level, 24px inside blocks and 72px between layout columns · 69 21:00 stays in hero and booking card because each is a place a visitor decides */
@@ -290,7 +290,6 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
   <div class="wrap stage">
     <figure class="side l">
       <img src="img/st-branch.webp" alt="Fir branches with warm lights" width="900" height="1350" fetchpriority="high">
-      <figcaption class="cap" data-i="cap_stock">Festive atmosphere · Photo: Pexels</figcaption>
     </figure>
     <article class="card">
       <h1 data-i="h1">New Year’s Eve at Symposio</h1>
@@ -327,7 +326,6 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
         <p class="sub" data-i="menu_p">Six courses, €150 per person. In the second and fifth course you choose one of two dishes.</p>
         <figure class="own">
           <img src="img/st-lights.webp" alt="Warm string lights on fir branches" width="1800" height="1200" loading="lazy">
-          <figcaption class="cap" data-i="cap_stock">Festive atmosphere · Photo: Pexels</figcaption>
         </figure>
       </div>
       <ol class="full">
@@ -356,7 +354,7 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
       <p class="sub" data-i="atmo_p">Six courses and DJ sets on 31 December.</p>
     </div>
     <div class="atmo">
-      <figure><img src="img/st-table.webp" alt="A festive table with fir garland, candles and pomegranates" width="1350" height="558" loading="lazy"><figcaption class="cap" data-i="cap_stock">Festive atmosphere · Photo: Pexels</figcaption></figure>
+      <figure><img src="img/st-table.webp" alt="A festive table with fir garland, candles and pomegranates" width="1350" height="558" loading="lazy"></figure>
     </div>
   </section>
 
@@ -383,7 +381,7 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
               <p class="bk-note" id="bkBig" hidden></p>
             </div>
             <div class="f"><label class="l" for="bkArea" data-bk="area">Area</label>
-              <select id="bkArea"><option value="" data-bk="any">Any area</option><option value="s5" data-bk="up">Upstairs</option><option value="s1" data-bk="in">Indoor</option><option value="s2" data-bk="out">Outdoor</option><option value="s3" data-bk="bar">Bar</option></select></div>
+              <select id="bkArea"><option value="s1" data-bk="in">Indoor</option><option value="s5" data-bk="up">Upstairs</option></select></div>
             <div class="f" id="bkStatusWrap"><div class="bk-times" id="bkTimes" aria-live="polite"></div></div>
           </div>
           <div>
@@ -426,7 +424,6 @@ html[lang=el]{--font-display:'Noto Serif Display',Georgia,serif;--font-body:'Com
     <div>
       <p><a href="https://sterling.company/reports/symposio-lp-7c41e2/?lang=en#top" target="_blank" rel="noopener">sterling.company/reports/symposio-lp-7c41e2</a></p>
     </div>
-    <p class="credits"><span data-i="photos">Photographs from Pexels, used for atmosphere:</span> <a href="https://www.pexels.com/photo/close-up-of-branches-and-lights-on-christmas-tree-14934358/" target="_blank" rel="noopener" data-i="cr1">fir branches with lights by Goran Grudić</a>, <a href="https://www.pexels.com/photo/top-view-of-table-set-up-for-christmas-dinner-5779183/" target="_blank" rel="noopener" data-i="cr2">festive table</a>, <a href="https://www.pexels.com/photo/selective-focus-photography-of-string-lights-241819/" target="_blank" rel="noopener" data-i="cr3">string lights</a>. <span data-i="photos_own">The ravioli photo is from the Symposio kitchen.</span></p>
   </div>
 </footer>
 
@@ -465,7 +462,7 @@ var T = {
   nav_book:'Κράτηση', h1:'Παραμονή Πρωτοχρονιάς στο Symposio',
   lede:'Ένα ξεχωριστό γαστρονομικό ταξίδι έξι πιάτων, 31 Δεκεμβρίου στην Πλάκα.',
   with_dj:'με DJ sets', per_person:'ανά άτομο', btn_book:'Κράτηση τραπεζιού', btn_call:'Κλήση',
-  book_by:'Κρατήσεις έως 28 Δεκεμβρίου', or:'ή', own:'Από το κανονικό μενού μας', cap_stock:'Εορταστική ατμόσφαιρα · Photo: Pexels',
+  book_by:'Κρατήσεις έως 28 Δεκεμβρίου', or:'ή', own:'Από το κανονικό μενού μας',
   c1:'Βελούδινη σούπα κολοκύθας', d1:'Με τραγανό φουντούκι και αφρό κατσικίσιου τυριού',
   c2a:'Ταρτάρ μόσχου', d2a:'Με τρούφα, φουντούκι και κρόκο αυγού',
   c2b:'Σοτέ χτένια', d2b:'Με κρέμα καρύδας, παντζάρι και αρωματικό λάδι βασιλικού',
@@ -477,9 +474,7 @@ var T = {
   menu_h:'Το μενού της Παραμονής Πρωτοχρονιάς', menu_p:'Έξι πιάτα, €150 ανά άτομο. Στο δεύτερο και στο πέμπτο πιάτο διαλέγετε ένα από δύο.',
   pick:'Επιλέγετε', atmo_h:'Υποδεχτείτε τη νέα χρονιά', atmo_p:'Έξι πιάτα και DJ sets στις 31 Δεκεμβρίου.',
   december:'Δεκεμβρίου 2026', book_h:'Κλείστε τραπέζι για τις 31 Δεκεμβρίου', dt_start:'Έναρξη', dt_price:'Τιμή', dt_by:'Κρατήσεις έως', dd_by:'28 Δεκεμβρίου',
-  addr:'Απόλλωνος 22, Πλάκα, Αθήνα', btn_dir:'Οδηγίες',
-  photos:'Φωτογραφίες από το Pexels, για ατμόσφαιρα:', cr1:'κλαδιά έλατου με φώτα, Goran Grudić', cr2:'γιορτινό τραπέζι', cr3:'φωτάκια',
-  photos_own:'Η φωτογραφία με τα ραβιόλια είναι από την κουζίνα του Symposio.'
+  addr:'Απόλλωνος 22, Πλάκα, Αθήνα', btn_dir:'Οδηγίες'
  }
 };
 document.documentElement.lang = L;
